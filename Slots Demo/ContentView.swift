@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct ContentView: View {
-    
-    private var symbols = ["apple", "star", "cherry"]
-    
+
+    @State private var symbols = ["apple", "star", "cherry"]
+    @State private var backgrounds = [Color.white, Color.white, Color.white]
     @State private var credits = 100
     @State private var numbers = [0, 1, 2]
-    
-    
+
     var body: some View {
         ZStack {
             Rectangle()
@@ -53,42 +52,40 @@ struct ContentView: View {
                         Color(red: 200 / 255, green: 143 / 255, blue: 32 / 255)
                     )
                     .clipShape(.capsule)
-                Spacer( )
+                Spacer()
 
                 // Slots
                 HStack {
                     Spacer()
-                    Image(symbols[numbers[0]])
-                        .resizable()
-                        .aspectRatio(1, contentMode: .fit)
-                        .background(Color.white.opacity(0.6))
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
-
-                    Image(symbols[numbers[1]])
-                        .resizable()
-                        .aspectRatio(1, contentMode: .fit)
-                        .background(Color.white.opacity(0.6))
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
-
-                    Image(symbols[numbers[2]])
-                        .resizable()
-                        .aspectRatio(1, contentMode: .fit)
-                        .background(Color.white.opacity(0.6))
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
-
+                    SlotItem(
+                        imageName: $symbols[numbers[0]],
+                        bgColor: $backgrounds[0]
+                    )
+                    SlotItem(
+                        imageName: $symbols[numbers[1]],
+                        bgColor: $backgrounds[1]
+                    )
+                    SlotItem(
+                        imageName: $symbols[numbers[2]],
+                        bgColor: $backgrounds[2]
+                    )
                     Spacer()
                 }
                 Spacer()
-                
+
                 // Buttons
                 Button(action: {
+                    backgrounds = backgrounds.map { _ in
+                        Color.white
+                    }
                     credits -= 5
-                    
-                    numbers[0] = Int.random(in: 0...symbols.count-1)
-                    numbers[1] = Int.random(in: 0...symbols.count-1)
-                    numbers[2] = Int.random(in: 0...symbols.count-1)
-                    
+
+                    numbers = numbers.map { _ in
+                        Int.random(in: 0...symbols.count - 1)
+                    }
+
                     if numbers[0] == numbers[1] && numbers[1] == numbers[2] {
+                        backgrounds = [Color.green, Color.green, Color.green]
                         credits += 50
                     }
                 }) {
